@@ -301,6 +301,11 @@ func Open(config *Config) (*Nfqueue, error) {
 		return nil, ErrInvFlag
 	}
 
+	if config.PreallocateBufferSize != 0 &&
+		config.PreallocateBufferSize < MessageBufferSize(config.Copymode, config.MaxPacketLen) {
+		return nil, ErrInvalidPreallocateBufferSize
+	}
+
 	ncfg := &netlink.Config{NetNS: config.NetNS}
 	if config.PreallocateBufferSize > 0 {
 		ncfg.MessageBufferSize = config.PreallocateBufferSize

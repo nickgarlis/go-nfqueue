@@ -1,6 +1,7 @@
 package nfqueue
 
 import (
+	"errors"
 	"os"
 	"testing"
 )
@@ -40,5 +41,16 @@ func TestMessageBufferSize(t *testing.T) {
 				t.Errorf("MessageBufferSize() = %d, want %d", got, tc.want)
 			}
 		})
+	}
+}
+
+func TestOpenPreallocateBufferTooSmall(t *testing.T) {
+	config := Config{
+		Copymode:              NfQnlCopyPacket,
+		MaxPacketLen:          0xFFFF,
+		PreallocateBufferSize: 1,
+	}
+	if _, err := Open(&config); !errors.Is(err, ErrInvalidPreallocateBufferSize) {
+		t.Errorf("Open() err = %v, want %v", err, ErrInvalidPreallocateBufferSize)
 	}
 }

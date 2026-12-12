@@ -85,11 +85,12 @@ type Config struct {
 
 // Various errors
 var (
-	ErrRecvMsg        = errors.New("received error message")
-	ErrUnexpMsg       = errors.New("received unexpected message from kernel")
-	ErrInvFlag        = errors.New("invalid Flag")
-	ErrNotLinux       = errors.New("not implemented for OS other than linux")
-	ErrInvalidVerdict = errors.New("invalid verdict")
+	ErrRecvMsg                      = errors.New("received error message")
+	ErrUnexpMsg                     = errors.New("received unexpected message from kernel")
+	ErrInvFlag                      = errors.New("invalid Flag")
+	ErrNotLinux                     = errors.New("not implemented for OS other than linux")
+	ErrInvalidVerdict               = errors.New("invalid verdict")
+	ErrInvalidPreallocateBufferSize = errors.New("preallocated buffer is too small")
 )
 
 // nfLogSubSysQueue the netlink subsystem we will query
